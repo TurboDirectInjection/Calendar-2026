@@ -1,5 +1,5 @@
 [package]
-name = "firmware"
+name = "calendar-firmware-v2"
 version = "0.1.0"
 edition = "2024"
 
@@ -17,7 +17,15 @@ cortex-m = { version = "0.7.6", features = ["inline-asm", "critical-section-sing
 cortex-m-rt = "0.7.0"
 panic-probe = { version = "1.0.0", features = ["print-defmt"] }
 heapless = { version = "0.9", default-features = false }
-embedded-graphics = { version = "0.8.1" }
-tinybmp = { version = "0.7.0" }
 
-micromath = "2.0.0"
+micromath = "2.2.0"
+chrono = {version = "0.4.45", default-features = false}
+jiff = {version = "1.0.3", default-features = false, features = ["defmt"]}
+
+[profile.release]
+debug = 2
+
+[package.metadata.embassy]
+build = [
+  { target = "thumbv8m.main-none-eabihf", artifact-dir = "out/examples/stm32u5" }
+]
